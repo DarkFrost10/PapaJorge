@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Mi Abuelo</title>
+  <link rel="stylesheet" href="./style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Nieve / estrellas de fondo -->
+  <div class="stars-container" id="stars-container"></div>
+
+  <!-- Pantalla de bloqueo -->
+  <div id="lock-screen">
+    <div class="lock-content">
+      <div class="lock-icon">🎄</div>
+      <h1>Para Mi Abuelo</h1>
+      <p class="lock-subtitle">Con todo mi amor en esta Navidad</p>
+
+      <div class="gift-button" id="open-gift">
+        <span class="gift-icon">🎁</span>
+        <span class="gift-text">Abrir mi regalo</span>
+      </div>
+
+      <p class="lock-hint">Toca el regalo</p>
+    </div>
+  </div>
+
+  <!-- Cuenta regresiva -->
+  <div id="timer-container" class="timer-container">
+    <p class="timer-title">Feliz Navidad, Abuelo</p>
+    <p class="timer-date">Cada día contigo es un regalo</p>
+    <div class="timer-boxes">
+      <div class="timer-box" data-unit="dias">
+        <span class="timer-value" id="timer-dias">0</span>
+        <span class="timer-label">Días</span>
+      </div>
+      <div class="timer-box" data-unit="horas">
+        <span class="timer-value" id="timer-horas">0</span>
+        <span class="timer-label">Horas</span>
+      </div>
+      <div class="timer-box" data-unit="minutos">
+        <span class="timer-value" id="timer-minutos">0</span>
+        <span class="timer-label">Minutos</span>
+      </div>
+      <div class="timer-box" data-unit="segundos">
+        <span class="timer-value" id="timer-segundos">0</span>
+        <span class="timer-label">Segundos</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sobre (sin el texto "PARA / Mi Abuelo") -->
+  <div class="valentines-day" id="envelope-container">
+    <div class="envelope">
+      <div class="envelope-back"></div>
+      <div class="envelope-flap"></div>
+      <div class="wax-seal" id="wax-seal">
+        <svg viewBox="0 0 100 100" class="heart-seal">
+          <circle cx="50" cy="50" r="38" fill="#b8860b" stroke="#d4af37" stroke-width="2"/>
+          <path d="M50 22 L56 40 L75 40 L60 52 L66 70 L50 58 L34 70 L40 52 L25 40 L44 40 Z"
+                fill="#d4af37" opacity="0.9"/>
+        </svg>
+      </div>
+      <div class="envelope-front"></div>
+    </div>
+  </div>
+
+  <!-- La carta -->
+  <div id="card" class="wedding-card">
+    <div class="card-border">
+      <span class="card-corner top-left"></span>
+      <span class="card-corner top-right"></span>
+      <span class="card-corner bottom-left"></span>
+      <span class="card-corner bottom-right"></span>
+
+      <div class="card-scroll">
+        <div class="card-content">
+          <div class="ornament-top"></div>
+          <h2>Para mi abuelo</h2>
+          <div class="divider">
+            <span class="line"></span>
+            <span class="diamond">◆</span>
+            <span class="line"></span>
+          </div>
+          <p class="card-greeting">Querido abuelo,</p>
+          <p class="card-text">
+            Esta Navidad quería regalarte algo distinto, algo que no se envuelve ni se guarda en una caja:
+            quería regalarte unas palabras que salen directo de mi corazón.
+            Gracias por ser el hombre que eres, por tu ejemplo, por tu paciencia y por ese cariño que siempre
+            supiste darnos sin hacer ruido. Contigo aprendí que la fuerza no es hacer mucho ruido, sino seguir
+            adelante con dignidad y con amor, incluso en los días difíciles.
+            Recuerdo cuando era niño y todo parecía más simple porque tú estabas cerca. Tus historias, tus
+            consejos, tu forma de mirar la vida… todo eso me formó y me sigue acompañando.
+            Hoy que la vida te pone pruebas tan duras, quiero que sepas que no estás solo. Que aquí estoy,
+            que aquí estamos, con el corazón puesto en ti, agradeciendo cada día que podemos compartir.
+            Eres y seguirás siendo un ejemplo para mí. Tu valentía, tu manera de querer a tu familia y esa
+            entereza con la que enfrentas lo que venga me enseñan más que mil discursos.
+            Gracias por cada Navidad, por cada abrazo, por cada consejo que me brindaste.
+            Gracias por habernos querido tanto.
+          </p>
+          <p class="card-text">
+            No sé cuánto tiempo nos queda a cada uno, y por eso hoy quiero decirte lo que siento ahora,
+            sin esperar. Te amo, abuelo. Te admiro. Y te agradezco de todo corazón todo lo que has hecho
+            por mí y por nuestra familia.
+            Que esta Navidad sea un respiro de paz y de cariño para ti. Que sientas el amor de todos
+            los que te rodeamos y que sepas que, pase lo que pase, siempre estarás en mi corazón.
+          </p>
+          <p class="card-highlight">Gracias por ser tú</p>
+          <div class="divider">
+            <span class="line"></span>
+            <span class="diamond">◆</span>
+            <span class="line"></span>
+          </div>
+          <p class="card-signature">Con todo mi amor.
+            Tu nieto Omar
+          </p>
+          <div class="ornament-bottom"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
