@@ -1,58 +1,6 @@
 $(document).ready(function() {
   let envelopeOpened = false;
 
-  // ========== CUENTA REGRESIVA HASTA NAVIDAD ==========
-  let timerInterval = null;
-
-  function getNextChristmas() {
-    const now = new Date();
-    let year = now.getFullYear();
-    let christmas = new Date(year, 11, 25, 0, 0, 0);
-    if (now > christmas) {
-      christmas = new Date(year + 1, 11, 25, 0, 0, 0);
-    }
-    return christmas;
-  }
-
-  function updateTimer() {
-    const now = new Date();
-    const target = getNextChristmas();
-    const diff = target - now;
-
-    if (diff <= 0) {
-      $('#timer-dias').text('0');
-      $('#timer-horas').text('00');
-      $('#timer-minutos').text('00');
-      $('#timer-segundos').text('00');
-      return;
-    }
-
-    const totalSeconds = Math.floor(diff / 1000);
-    const dias = Math.floor(totalSeconds / 86400);
-    const horas = Math.floor((totalSeconds % 86400) / 3600);
-    const minutos = Math.floor((totalSeconds % 3600) / 60);
-    const segundos = totalSeconds % 60;
-
-    $('#timer-dias').text(dias);
-    $('#timer-horas').text(String(horas).padStart(2, '0'));
-    $('#timer-minutos').text(String(minutos).padStart(2, '0'));
-    $('#timer-segundos').text(String(segundos).padStart(2, '0'));
-  }
-
-  function startTimer() {
-    updateTimer();
-    if (timerInterval) clearInterval(timerInterval);
-    timerInterval = setInterval(updateTimer, 1000);
-  }
-
-  $(document).on('click', '.timer-box', function() {
-    $(this).addClass('active');
-    const $box = $(this);
-    setTimeout(function() {
-      $box.removeClass('active');
-    }, 800);
-  });
-
   // ========== GENERAR ESTRELLAS DE FONDO ==========
   function createStars() {
     const $container = $('#stars-container');
@@ -102,11 +50,6 @@ $(document).ready(function() {
 
     setTimeout(function() {
       $('#lock-screen').addClass('unlocked');
-
-      startTimer();
-      setTimeout(function() {
-        $('#timer-container').addClass('visible moved-up');
-      }, 300);
 
       setTimeout(function() {
         $('#envelope-container').addClass('visible');
@@ -163,10 +106,11 @@ $(document).ready(function() {
     });
   }
 
-  // ========== PARTÍCULAS DE CELEBRACIÓN (RESTAURADAS) ==========
+  // ========== PARTÍCULAS DE CELEBRACIÓN ==========
   function createCelebrationParticles() {
     const colors = ['#d4af37', '#f5d76e', '#ffffff', '#b8860b'];
     const symbols = ['❄', '✦', '★', '🎄'];
+    const vh = window.innerHeight;
 
     for (let i = 0; i < 30; i++) {
       setTimeout(function() {
@@ -175,20 +119,23 @@ $(document).ready(function() {
 
         $p.css({
           left: Math.random() * 100 + 'vw',
-          top: '100vh',
+          top: vh + 'px',
           color: colors[Math.floor(Math.random() * colors.length)],
-          position: 'fixed',
-          fontSize: (0.8 + Math.random() * 1) + 'rem',
-          zIndex: 99
+          fontSize: (0.8 + Math.random() * 1) + 'rem'
         });
 
         $('body').append($p);
 
-        $p.animate({ top: '-10vh', opacity: 0 }, {
-          duration: 3000 + Math.random() * 2000,
-          easing: 'linear',
-          complete: function() { $(this).remove(); }
-        });
+        const duration = 3000 + Math.random() * 2000;
+
+        $p.animate(
+          { top: (-vh * 0.1) + 'px', opacity: 0 },
+          {
+            duration: duration,
+            easing: 'linear',
+            complete: function() { $(this).remove(); }
+          }
+        );
       }, i * 100);
     }
   }

@@ -298,12 +298,12 @@ body::before {
 /* ========== CARTA ========== */
 .wedding-card {
   position: fixed;
-  top: 55%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) scale(0.1);
   width: 90%;
   max-width: 640px;
-  max-height: 80vh;
+  max-height: 86vh;
   opacity: 0;
   visibility: hidden;
   z-index: 100;
@@ -324,12 +324,12 @@ body::before {
     0 0 0 9px rgba(232, 193, 74, 0.4),
     0 25px 60px rgba(0, 0, 0, 0.5),
     inset 0 0 80px rgba(232, 193, 74, 0.05);
-  max-height: 80vh;
+  max-height: 86vh;
   overflow: hidden;
 }
 
 .card-scroll {
-  max-height: calc(80vh - 100px);
+  max-height: calc(86vh - 100px);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(232, 193, 74, 0.3) transparent;
@@ -383,21 +383,6 @@ body::before {
   z-index: 1;
 }
 
-.ornament-top, .ornament-bottom {
-  font-size: 1.8rem;
-  color: #e8c14a;
-  opacity: 0.8;
-  line-height: 1;
-}
-
-.ornament-top {
-  margin-bottom: 15px;
-}
-
-.ornament-bottom {
-  margin-top: 15px;
-}
-
 .wedding-card h2 {
   font-family: 'Great Vibes', cursive;
   font-size: 3.2rem;
@@ -432,7 +417,6 @@ body::before {
   margin-bottom: 15px;
 }
 
-/* 👇 Letra de la carta más grande y en negrita */
 .card-text {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 700;
@@ -465,154 +449,7 @@ body::before {
   pointer-events: none;
   z-index: 99;
   font-size: 1.2rem;
-  animation: floatUp 3s ease-out forwards;
-}
-
-@keyframes floatUp {
-  0% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-150px) scale(0.3); }
-}
-
-/* ========== TEMPORIZADOR ========== */
-.timer-container {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) scale(0.85);
-  text-align: center;
-  opacity: 0;
-  visibility: hidden;
-  z-index: 150;
-  transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease, top 0.8s ease;
-  pointer-events: none;
-}
-
-.timer-container.visible {
   opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, -50%) scale(1);
-  pointer-events: auto;
-}
-
-.timer-container.moved-up {
-  top: 18px;
-  transform: translate(-50%, 0) scale(0.85);
-  pointer-events: none;
-}
-
-.timer-container.moved-up.visible {
-  transform: translate(-50%, 0) scale(0.85);
-}
-
-.timer-container.moved-up .timer-box {
-  pointer-events: auto;
-}
-
-.timer-title {
-  font-family: 'Great Vibes', cursive;
-  font-size: 2.2rem;
-  color: #e8c14a;
-  text-shadow: 0 0 20px rgba(232, 193, 74, 0.5);
-  margin-bottom: 4px;
-}
-
-.timer-date {
-  font-size: 0.85rem;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: rgba(232, 193, 74, 0.6);
-  margin-bottom: 22px;
-}
-
-.timer-boxes {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: nowrap;
-  width: 100%;
-  max-width: 440px;
-  margin: 0 auto;
-}
-
-.timer-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 100px;
-  aspect-ratio: 1 / 1;
-  height: auto;
-  background: linear-gradient(145deg, rgba(15, 61, 46, 0.85), rgba(26, 92, 69, 0.85));
-  border: 2px solid rgba(232, 193, 74, 0.35);
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.35s ease;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 0 15px rgba(232, 193, 74, 0.05);
-  position: relative;
-  overflow: hidden;
-}
-
-.timer-box::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at center, rgba(232, 193, 74, 0.15), transparent 70%);
-  opacity: 0.4;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-.timer-box:hover,
-.timer-box.active {
-  border-color: #ffd966;
-  box-shadow:
-    0 0 20px rgba(232, 193, 74, 0.7),
-    0 0 40px rgba(232, 193, 74, 0.35),
-    0 6px 18px rgba(0, 0, 0, 0.35),
-    inset 0 0 25px rgba(255, 217, 102, 0.25);
-  transform: translateY(-4px) scale(1.04);
-  background: linear-gradient(145deg, rgba(26, 92, 69, 0.95), rgba(15, 61, 46, 0.95));
-}
-
-.timer-box:hover::before,
-.timer-box.active::before {
-  opacity: 1;
-}
-
-.timer-box:hover .timer-value,
-.timer-box.active .timer-value {
-  color: #fffbe6;
-  text-shadow: 0 0 18px #ffd966, 0 0 30px rgba(232, 193, 74, 0.8);
-}
-
-.timer-box:hover .timer-label,
-.timer-box.active .timer-label {
-  color: #ffd966;
-}
-
-.timer-value {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 600;
-  font-size: 2.2rem;
-  color: #e8c14a;
-  line-height: 1;
-  text-shadow: 0 0 10px rgba(232, 193, 74, 0.4);
-  transition: all 0.35s ease;
-  position: relative;
-  z-index: 1;
-}
-
-.timer-label {
-  font-size: 0.7rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: rgba(232, 193, 74, 0.65);
-  margin-top: 6px;
-  transition: all 0.35s ease;
-  position: relative;
-  z-index: 1;
 }
 
 /* ========== RESPONSIVE ========== */
@@ -648,18 +485,18 @@ body::before {
     top: 75px;
   }
   .wedding-card {
-    top: 57%;
-    max-height: 78vh;
+    top: 50%;
+    max-height: 84vh;
   }
   .wedding-card h2 {
     font-size: 2.5rem;
   }
   .card-border {
     padding: 35px 25px;
-    max-height: 78vh;
+    max-height: 84vh;
   }
   .card-scroll {
-    max-height: calc(78vh - 70px);
+    max-height: calc(84vh - 70px);
   }
   .card-text {
     font-size: 1.2rem;
@@ -667,18 +504,6 @@ body::before {
   .card-highlight {
     font-size: 1.9rem;
   }
-  .timer-container.moved-up {
-    top: 12px;
-    transform: translate(-50%, 0) scale(0.75);
-  }
-  .timer-container.moved-up.visible {
-    transform: translate(-50%, 0) scale(0.75);
-  }
-  .timer-title { font-size: 1.8rem; }
-  .timer-date { font-size: 0.75rem; margin-bottom: 18px; }
-  .timer-boxes { gap: 10px; }
-  .timer-value { font-size: 1.6rem; }
-  .timer-label { font-size: 0.6rem; letter-spacing: 1.5px; }
 }
 
 @media (max-width: 480px) {
@@ -725,22 +550,19 @@ body::before {
   }
   .wedding-card {
     width: 94%;
-    top: 58%;
-    max-height: 74vh;
+    top: 50%;
+    max-height: 82vh;
   }
   .card-border {
     padding: 30px 20px;
-    max-height: 74vh;
+    max-height: 82vh;
   }
   .card-scroll {
-    max-height: calc(74vh - 60px);
+    max-height: calc(82vh - 60px);
   }
   .card-corner {
     width: 28px;
     height: 28px;
-  }
-  .ornament-top, .ornament-bottom {
-    font-size: 1.4rem;
   }
   .wedding-card h2 {
     font-size: 2.1rem;
@@ -762,19 +584,6 @@ body::before {
   .divider .line {
     width: 55px;
   }
-  .timer-container.moved-up {
-    top: 8px;
-    transform: translate(-50%, 0) scale(0.65);
-  }
-  .timer-container.moved-up.visible {
-    transform: translate(-50%, 0) scale(0.65);
-  }
-  .timer-title { font-size: 1.5rem; }
-  .timer-date { font-size: 0.65rem; letter-spacing: 2px; margin-bottom: 14px; }
-  .timer-boxes { gap: 7px; }
-  .timer-box { border-radius: 8px; }
-  .timer-value { font-size: 1.25rem; }
-  .timer-label { font-size: 0.5rem; letter-spacing: 1px; margin-top: 4px; }
 }
 
 @media (max-width: 380px), (max-height: 620px) {
@@ -795,8 +604,15 @@ body::before {
   .lock-hint {
     font-size: 0.7rem;
   }
-  .timer-box { border-radius: 6px; }
-  .timer-value { font-size: 1.05rem; }
-  .timer-label { font-size: 0.45rem; }
-  .timer-title { font-size: 1.3rem; }
+}.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99;
+  font-size: 1.2rem;
+  animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-150px) scale(0.3); }
 }
