@@ -302,8 +302,8 @@ body::before {
   left: 50%;
   transform: translate(-50%, -50%) scale(0.1);
   width: 90%;
-  max-width: 620px;
-  max-height: 78vh;
+  max-width: 640px;
+  max-height: 80vh;
   opacity: 0;
   visibility: hidden;
   z-index: 100;
@@ -324,12 +324,12 @@ body::before {
     0 0 0 9px rgba(232, 193, 74, 0.4),
     0 25px 60px rgba(0, 0, 0, 0.5),
     inset 0 0 80px rgba(232, 193, 74, 0.05);
-  max-height: 78vh;
+  max-height: 80vh;
   overflow: hidden;
 }
 
 .card-scroll {
-  max-height: calc(78vh - 100px);
+  max-height: calc(80vh - 100px);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(232, 193, 74, 0.3) transparent;
@@ -400,7 +400,7 @@ body::before {
 
 .wedding-card h2 {
   font-family: 'Great Vibes', cursive;
-  font-size: 3rem;
+  font-size: 3.2rem;
   color: #0f3d2e;
   margin: 10px 0;
   text-shadow: 0 2px 4px rgba(232, 193, 74, 0.2);
@@ -427,36 +427,39 @@ body::before {
 
 .card-greeting {
   font-family: 'Great Vibes', cursive;
-  font-size: 1.8rem;
+  font-size: 2rem;
   color: #0f3d2e;
   margin-bottom: 15px;
 }
 
+/* 👇 Letra de la carta más grande y en negrita */
 .card-text {
-  font-size: 1.1rem;
-  line-height: 1.8;
-  color: #1a3d2e;
-  margin-bottom: 12px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  line-height: 1.85;
+  color: #102a1f;
+  margin-bottom: 14px;
   text-align: justify;
   padding: 0 10px;
 }
 
 .card-highlight {
   font-family: 'Great Vibes', cursive;
-  font-size: 2rem;
+  font-size: 2.3rem;
   color: #b8860b;
-  margin: 20px 0;
+  margin: 22px 0;
   text-shadow: 0 0 20px rgba(232, 193, 74, 0.3);
 }
 
 .card-signature {
   font-family: 'Great Vibes', cursive;
-  font-size: 1.5rem;
+  font-size: 1.7rem;
   color: #0f3d2e;
-  opacity: 0.8;
+  opacity: 0.9;
 }
 
-/* Partículas flotantes (restauradas) */
+/* Partículas flotantes */
 .particle {
   position: fixed;
   pointer-events: none;
@@ -646,23 +649,23 @@ body::before {
   }
   .wedding-card {
     top: 57%;
-    max-height: 75vh;
+    max-height: 78vh;
   }
   .wedding-card h2 {
-    font-size: 2.2rem;
+    font-size: 2.5rem;
   }
   .card-border {
     padding: 35px 25px;
-    max-height: 75vh;
+    max-height: 78vh;
   }
   .card-scroll {
-    max-height: calc(75vh - 70px);
-  }
-  .card-highlight {
-    font-size: 1.6rem;
+    max-height: calc(78vh - 70px);
   }
   .card-text {
-    font-size: 1rem;
+    font-size: 1.2rem;
+  }
+  .card-highlight {
+    font-size: 1.9rem;
   }
   .timer-container.moved-up {
     top: 12px;
@@ -723,14 +726,14 @@ body::before {
   .wedding-card {
     width: 94%;
     top: 58%;
-    max-height: 72vh;
+    max-height: 74vh;
   }
   .card-border {
     padding: 30px 20px;
-    max-height: 72vh;
+    max-height: 74vh;
   }
   .card-scroll {
-    max-height: calc(72vh - 60px);
+    max-height: calc(74vh - 60px);
   }
   .card-corner {
     width: 28px;
@@ -740,21 +743,21 @@ body::before {
     font-size: 1.4rem;
   }
   .wedding-card h2 {
-    font-size: 1.9rem;
+    font-size: 2.1rem;
   }
   .card-greeting {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
   }
   .card-text {
-    font-size: 0.95rem;
-    line-height: 1.7;
+    font-size: 1.1rem;
+    line-height: 1.75;
     padding: 0 5px;
   }
   .card-highlight {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
   }
   .card-signature {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
   }
   .divider .line {
     width: 55px;
